@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Battledock : Parodie - Le Repas</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{background:#2a1a10;font-family:sans-serif;color:#fff}
+.app{position:fixed;inset:0;display:flex;flex-direction:column}
+.top{background:rgba(20,12,8,0.9);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid rgba(255,255,255,0.08)}
+.pseudo{font-size:16px;font-weight:900}
+.decon{font-size:11px;color:rgba(255,255,255,0.4);cursor:pointer;padding:6px 12px;border:1px solid rgba(255,255,255,0.1);border-radius:6px}
+.decon:active{background:rgba(255,255,255,0.05)}
+.main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.main h1{font-size:28px;font-weight:900;margin-bottom:8px}
+.main p{font-size:14px;color:rgba(255,255,255,0.5);line-height:1.6;max-width:300px}
+.soon{margin-top:24px;padding:14px 28px;background:rgba(200,90,30,0.3);border:1px solid rgba(200,90,30,0.4);border-radius:10px;font-size:13px;color:rgba(255,200,150,0.7);font-weight:700}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="top">
+<div class="pseudo" id="pseudo">...</div>
+<div class="decon" onclick="logout()">Deconnexion</div>
+</div>
+<div class="main">
+<h1>A TABLE !</h1>
+<p>Le repas de famille va bientot commencer... Mamie prepare le gratin, Tonton ouvre le pastis, et le petit a deja renverse un verre.</p>
+<div class="soon">En construction</div>
+</div>
+</div>
+<script>
+// Kill old SW
+if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(reg){reg.unregister()})})}
+if(window.caches){caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}
+
+var SB_URL='https://zpfkekiavlfphialvphi.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpwZmtla2lhdmxmcGhpYWx2cGhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3Mjc4MzIsImV4cCI6MjEwMTMwMzgzMn0.ORa4y_AMjuWbxboKm3o6Jn7ryYjkOm4mSgLa2Schv98';
+var sb=supabase.createClient(SB_URL,SB_KEY);
+
+async function init(){
+var{data}=await sb.auth.getSession();
+if(!data.session){location.href='index.html';return}
+var user=data.session.user;
+var pseudo=user.user_metadata&&user.user_metadata.pseudo?user.user_metadata.pseudo:user.email;
+document.getElementById('pseudo').textContent=pseudo;
+}
+
+async function logout(){
+await sb.auth.signOut();
+location.href='index.html';
+}
+
+init();
+</script>
+</body>
+</html>

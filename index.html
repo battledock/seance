@@ -4,25 +4,45 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>Battledock : Parodie</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden}
-body{background:#2a1a10}
+body{background:#2a1a10;font-family:sans-serif}
 .page{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden}
 canvas{position:absolute;top:0;left:0;width:100%;height:100%;image-rendering:pixelated}
-.ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;z-index:10;padding:0 24px}
-.sp1{flex:1}
-.sp2{flex:0.12}
-.sub{font-family:sans-serif;font-size:11px;color:rgba(255,255,255,0.65);letter-spacing:7px;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,0.5);margin-bottom:8px;font-weight:700}
-.ti{font-family:sans-serif;font-size:36px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,0.25),0 5px 20px rgba(0,0,0,0.3);letter-spacing:1px;text-align:center;line-height:1.15;margin-bottom:4px}
-.ti2{font-family:sans-serif;font-size:11px;font-weight:700;color:rgba(255,255,255,0.45);letter-spacing:4px;margin-bottom:28px;text-shadow:0 1px 6px rgba(0,0,0,0.3)}
+.ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;z-index:10;padding:0 24px;overflow-y:auto}
+.sp1{flex:1;min-height:40px}
+.sp2{flex:0.1;min-height:20px}
+.sub{font-size:11px;color:rgba(255,255,255,0.65);letter-spacing:7px;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,0.5);margin-bottom:8px;font-weight:700}
+.ti{font-size:36px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,0.25),0 5px 20px rgba(0,0,0,0.3);letter-spacing:1px;text-align:center;line-height:1.15;margin-bottom:4px}
+.ti2{font-size:11px;font-weight:700;color:rgba(255,255,255,0.45);letter-spacing:4px;margin-bottom:28px;text-shadow:0 1px 6px rgba(0,0,0,0.3)}
+
+/* Boutons index */
 .btn{width:100%;max-width:340px;padding:16px 24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.15);border-radius:12px;text-align:center;cursor:pointer;margin-bottom:12px;transition:all 0.15s;-webkit-tap-highlight-color:transparent}
 .btn:active{transform:scale(0.97)}
 .b1{background:rgba(180,80,30,0.35)}
 .b2{background:rgba(80,50,30,0.3)}
-.btn h2{font-family:sans-serif;font-size:17px;font-weight:900;color:#fff;margin:0 0 3px;text-shadow:0 1px 4px rgba(0,0,0,0.3)}
-.btn p{font-family:sans-serif;font-size:11px;color:rgba(255,255,255,0.5);font-weight:700;margin:0}
-.bot{font-family:sans-serif;font-size:10px;color:rgba(255,255,255,0.3);margin-top:12px;text-shadow:0 1px 4px rgba(0,0,0,0.3);font-weight:700;text-align:center;font-style:italic}
+.btn h2{font-size:17px;font-weight:900;color:#fff;margin:0 0 3px;text-shadow:0 1px 4px rgba(0,0,0,0.3)}
+.btn p{font-size:11px;color:rgba(255,255,255,0.5);font-weight:700;margin:0}
+.bot{font-size:10px;color:rgba(255,255,255,0.3);margin-top:12px;text-shadow:0 1px 4px rgba(0,0,0,0.3);font-weight:700;text-align:center;font-style:italic}
+
+/* Formulaires */
+.form-box{width:100%;max-width:340px;background:rgba(20,12,8,0.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:24px 20px;display:none}
+.form-box.show{display:block}
+.form-box h3{color:#fff;font-size:18px;font-weight:900;margin-bottom:16px;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,0.3)}
+.form-box label{display:block;font-size:10px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;font-weight:700}
+.form-box input{width:100%;padding:11px 14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#fff;font-size:14px;margin-bottom:12px;font-family:sans-serif}
+.form-box input:focus{outline:none;border-color:rgba(220,120,40,0.5);background:rgba(255,255,255,0.08)}
+.form-box input::placeholder{color:rgba(255,255,255,0.2)}
+.submit{width:100%;padding:13px;background:rgba(200,90,30,0.7);border:none;border-radius:8px;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:4px;transition:all 0.15s}
+.submit:active{transform:scale(0.97);background:rgba(200,90,30,0.9)}
+.back-link{display:block;text-align:center;margin-top:14px;color:rgba(255,255,255,0.4);font-size:12px;cursor:pointer;font-weight:700}
+.back-link:hover{color:rgba(255,255,255,0.6)}
+.err{background:rgba(200,40,40,0.3);border:1px solid rgba(200,40,40,0.4);border-radius:8px;padding:10px;color:#ff8888;font-size:12px;margin-bottom:12px;display:none;text-align:center;font-weight:600}
+.err.show{display:block}
+.ok{background:rgba(40,160,80,0.3);border:1px solid rgba(40,160,80,0.4);border-radius:8px;padding:10px;color:#88ff88;font-size:12px;margin-bottom:12px;display:none;text-align:center;font-weight:600}
+.ok.show{display:block}
 </style>
 </head>
 <body>
@@ -33,28 +53,125 @@ canvas{position:absolute;top:0;left:0;width:100%;height:100%;image-rendering:pix
 <div class="sub">A table !</div>
 <div class="ti">Battledock :<br>Parodie</div>
 <div class="ti2">REPAS DE FAMILLE</div>
-<div class="btn b1"><h2>Nouveau repas</h2><p>Prendre place a table</p></div>
-<div class="btn b2"><h2>Deja attable ?</h2><p>Reprendre le repas</p></div>
+
+<!-- ECRAN INDEX -->
+<div id="screen-index">
+<div class="btn b1" onclick="showForm('signup')"><h2>Nouveau joueur</h2><p>Prendre place a table</p></div>
+<div class="btn b2" onclick="showForm('login')"><h2>Deja inscrit ?</h2><p>Se connecter</p></div>
 <div class="bot">"Qui a touche a mon pastis ?"</div>
+</div>
+
+<!-- FORMULAIRE INSCRIPTION -->
+<div id="screen-signup" class="form-box">
+<h3>Inscription</h3>
+<div id="err-signup" class="err"></div>
+<div id="ok-signup" class="ok"></div>
+<label>Pseudo</label>
+<input type="text" id="s-pseudo" placeholder="Ton nom de famille">
+<label>Email</label>
+<input type="email" id="s-email" placeholder="toi@repas.fr">
+<label>Mot de passe</label>
+<input type="password" id="s-pwd" placeholder="Min 6 caracteres">
+<button class="submit" onclick="doSignup()">Rejoindre la table</button>
+<div class="back-link" onclick="showForm('index')">Retour</div>
+</div>
+
+<!-- FORMULAIRE CONNEXION -->
+<div id="screen-login" class="form-box">
+<h3>Connexion</h3>
+<div id="err-login" class="err"></div>
+<label>Email</label>
+<input type="email" id="l-email" placeholder="toi@repas.fr">
+<label>Mot de passe</label>
+<input type="password" id="l-pwd" placeholder="Ton mot de passe">
+<button class="submit" onclick="doLogin()">Entrer</button>
+<div class="back-link" onclick="showForm('index')">Retour</div>
+</div>
+
 <div class="sp2"></div>
 </div>
 </div>
+
 <script>
-var cv=document.getElementById('cv'),cx=cv.getContext('2d'),W,H,t=0;
+// KILL OLD SERVICE WORKER
+if(navigator.serviceWorker){
+navigator.serviceWorker.getRegistrations().then(function(regs){
+regs.forEach(function(r){r.unregister()});
+});
+}
+if(window.caches){
+caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})});
+}
+
+// SUPABASE
+var SB_URL='https://zpfkekiavlfphialvphi.supabase.co';
+var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpwZmtla2lhdmxmcGhpYWx2cGhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3Mjc4MzIsImV4cCI6MjEwMTMwMzgzMn0.ORa4y_AMjuWbxboKm3o6Jn7ryYjkOm4mSgLa2Schv98';
+var sb=supabase.createClient(SB_URL,SB_KEY);
+
+// Check si deja connecte
+sb.auth.getSession().then(function(r){
+if(r.data.session){location.href='jeu.html'}
+});
+
+function showForm(which){
+document.getElementById('screen-index').style.display=which==='index'?'block':'none';
+document.getElementById('screen-signup').classList.toggle('show',which==='signup');
+document.getElementById('screen-login').classList.toggle('show',which==='login');
+}
+
+async function doSignup(){
+var pseudo=document.getElementById('s-pseudo').value.trim();
+var email=document.getElementById('s-email').value.trim();
+var pwd=document.getElementById('s-pwd').value;
+var errEl=document.getElementById('err-signup');
+var okEl=document.getElementById('ok-signup');
+errEl.classList.remove('show');okEl.classList.remove('show');
+
+if(!pseudo||!email||!pwd){errEl.textContent='Remplis tout frero';errEl.classList.add('show');return}
+if(pwd.length<6){errEl.textContent='6 caracteres minimum';errEl.classList.add('show');return}
+
+var{data,error}=await sb.auth.signUp({email:email,password:pwd,options:{data:{pseudo:pseudo}}});
+if(error){errEl.textContent=error.message;errEl.classList.add('show');return}
+
+// Insert dans joueurs
+if(data.user){
+await sb.from('joueurs').upsert({id:data.user.id,pseudo:pseudo,email:email});
+}
+
+if(data.session){
+location.href='jeu.html';
+}else{
+okEl.textContent='Verifie tes mails pour confirmer !';okEl.classList.add('show');
+}
+}
+
+async function doLogin(){
+var email=document.getElementById('l-email').value.trim();
+var pwd=document.getElementById('l-pwd').value;
+var errEl=document.getElementById('err-login');
+errEl.classList.remove('show');
+
+if(!email||!pwd){errEl.textContent='Remplis tout';errEl.classList.add('show');return}
+
+var{data,error}=await sb.auth.signInWithPassword({email:email,password:pwd});
+if(error){errEl.textContent=error.message;errEl.classList.add('show');return}
+
+location.href='jeu.html';
+}
+
+// --- CANVAS BACKGROUND ---
+var cv=document.getElementById('cv'),cx=cv.getContext('2d'),W,H;
 function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
-resize();
-window.addEventListener('resize',function(){resize()});
+resize();window.addEventListener('resize',resize);
 
-var SX,SY;
-function scale(){SX=W/380;SY=H/820}
-scale();
-
-function px(x,y,w,h,c){cx.fillStyle=c;cx.fillRect(Math.floor(x*SX),Math.floor(y*SY),Math.ceil(w*SX)+1,Math.ceil(h*SY)+1)}
+function px(x,y,w,h,c){
+var sx=W/380,sy=H/820;
+cx.fillStyle=c;cx.fillRect(Math.floor(x*sx),Math.floor(y*sy),Math.ceil(w*sx)+1,Math.ceil(h*sy)+1);
+}
 
 function lerp(a,b,f){return a+(b-a)*f}
 
-// --- SKY ---
-var skyStops=[
+var skyC=[
 [0,[50,35,80]],[0.08,[65,48,100]],[0.15,[85,65,120]],[0.22,[110,85,140]],
 [0.3,[140,110,155]],[0.38,[170,135,160]],[0.45,[200,155,150]],
 [0.52,[225,170,135]],[0.58,[240,180,120]],[0.64,[250,185,110]],
@@ -66,333 +183,103 @@ function sky(){
 var sh=H*0.55;
 for(var y=0;y<sh;y++){
 var p=y/sh;
-for(var i=0;i<skyStops.length-1;i++){
-if(p>=skyStops[i][0]&&p<=skyStops[i+1][0]){
-var f=(p-skyStops[i][0])/(skyStops[i+1][0]-skyStops[i][0]);
-var a=skyStops[i][1],b=skyStops[i+1][1];
+for(var i=0;i<skyC.length-1;i++){
+if(p>=skyC[i][0]&&p<=skyC[i+1][0]){
+var f=(p-skyC[i][0])/(skyC[i+1][0]-skyC[i][0]);
+var a=skyC[i][1],b=skyC[i+1][1];
 cx.fillStyle='rgb('+Math.floor(lerp(a[0],b[0],f))+','+Math.floor(lerp(a[1],b[1],f))+','+Math.floor(lerp(a[2],b[2],f))+')';
 cx.fillRect(0,y,W,2);break;
 }}}}
 
-// --- CLOUDS ---
-function cloud(cx2,cy,rx,ry){
+function clouds(){
 cx.fillStyle='rgba(255,220,200,0.25)';
-cx.beginPath();cx.ellipse(cx2*SX,cy*SY,rx*SX,ry*SY,0,0,Math.PI*2);cx.fill();
-cx.beginPath();cx.ellipse((cx2+rx*0.4)*SX,(cy-ry*0.3)*SY,rx*0.65*SX,ry*0.7*SY,0,0,Math.PI*2);cx.fill();
-cx.beginPath();cx.ellipse((cx2-rx*0.3)*SX,(cy-ry*0.2)*SY,rx*0.5*SX,ry*0.6*SY,0,0,Math.PI*2);cx.fill();
-}
-
-// --- ROOM INTERIOR (bottom half) ---
-function room(){
-// wall
-px(0,440,380,380,'#c8a878');
-// wall texture
-for(var y=445;y<820;y+=4){
-for(var x=0;x<380;x+=4){
-var v=Math.sin(x*0.5+y*0.3)*3;
-px(x,y,3,3,'rgb('+(200+v)+','+(168+v)+','+(120+v)+')');
-}}
-// wainscoting
-px(0,620,380,200,'#8a6a48');
-px(0,618,380,4,'#705838');
-// floor
-px(0,720,380,100,'#6a4a30');
-px(0,718,380,4,'#5a3a22');
-// floor tiles
-for(var x=0;x<380;x+=30){
-px(x,720,1,100,'rgba(0,0,0,0.05)');
-}
-for(var y=720;y<820;y+=15){
-px(0,y,380,1,'rgba(0,0,0,0.04)');
-}
-}
-
-// --- WINDOW ---
-function windowBg(){
-px(155,455,70,110,'#1a3060');
-px(157,457,66,106,'#2a4a80');
-// frame
-px(153,453,74,3,'#705838');
-px(153,453,3,114,'#705838');
-px(224,453,3,114,'#705838');
-px(153,564,74,3,'#705838');
-px(189,453,3,114,'#705838');
-// curtains
-px(140,450,16,120,'#cc4444');
-px(142,452,4,116,'#aa3333');
-px(224,450,16,120,'#cc4444');
-px(234,452,4,116,'#aa3333');
-// curtain rod
-px(135,448,110,3,'#604830');
-px(135,447,4,5,'#705838');
-px(241,447,4,5,'#705838');
-}
-
-// --- TABLE ---
-function table(){
-// tablecloth
-px(20,580,340,50,'#e8e0d0');
-px(20,580,340,3,'#d0c8b8');
-// table pattern (checkered)
-for(var x=20;x<360;x+=12){
-for(var y=583;y<630;y+=8){
-if((Math.floor(x/12)+Math.floor(y/8))%2===0)
-px(x,y,12,8,'#ddd8c8');
-}}
-// table edge
-px(20,628,340,6,'#c0b098');
-px(20,634,340,3,'#a89878');
-// legs
-px(40,637,8,83,'#705838');
-px(332,637,8,83,'#705838');
-px(42,638,4,80,'#604828');
-px(334,638,4,80,'#604828');
-}
-
-// --- PLATES ---
-function plate(x,y){
-px(x,y,22,14,'#f0ece8');
-px(x+1,y+1,20,12,'#e8e4e0');
-px(x+2,y+2,18,10,'#fff');
-px(x+3,y+3,16,8,'#f8f4f0');
-// food
-px(x+5,y+3,5,4,'#cc8844');
-px(x+11,y+4,6,3,'#88aa44');
-px(x+7,y+5,3,3,'#aa4422');
-}
-
-// --- GLASS ---
-function glass(x,y,clr){
-px(x,y,6,10,'rgba(200,220,240,0.4)');
-px(x+1,y+1,4,8,clr);
-px(x+2,y,2,1,'rgba(255,255,255,0.3)');
-px(x,y+10,6,2,'rgba(200,220,240,0.3)');
-}
-
-// --- BOTTLE ---
-function bottle(x,y,clr){
-px(x+2,y,4,4,'rgba(200,220,240,0.3)');
-px(x+3,y-5,2,6,clr);
-px(x+1,y+4,6,14,clr);
-px(x+2,y+5,4,2,'rgba(255,255,255,0.1)');
-px(x,y+18,8,2,clr);
-}
-
-// --- CHARACTERS (at table, seen from behind/side) ---
-function person(x,y,hairC,shirtC,w){
-// body
-px(x,y,w||16,20,shirtC);
-px(x+1,y+1,(w||16)-2,2,'rgba(255,255,255,0.08)');
-// head
-var hw=(w||16)-4;
-px(x+2,y-14,hw,15,hairC);
-px(x+3,y-13,hw-2,13,'rgba(0,0,0,0.05)');
-// ears
-px(x,y-8,2,4,hairC);
-px(x+(w||16)-2,y-8,2,4,hairC);
-}
-
-// --- PAINTING ON WALL ---
-function painting(){
-px(60,470,60,45,'#705838');
-px(62,472,56,41,'#4a80b0');
-px(64,474,52,37,'#5a90c0');
-// boat in painting
-px(75,498,24,8,'#8b6530');
-px(80,492,14,7,'#ddd');
-px(86,486,2,8,'#8b6530');
-}
-
-// --- SHELF ---
-function shelf(){
-px(280,475,80,4,'#705838');
-px(285,465,10,10,'#cc4444');
-px(300,460,8,15,'#5a8a5a');
-px(315,462,12,13,'#dda844');
-px(340,465,10,10,'#8888cc');
-}
-
-// --- CHANDELIER ---
-function chandelier(){
-px(185,440,10,3,'#aa8855');
-px(189,435,2,8,'#998855');
-// lights
-px(182,440,4,3,'#ffe8a0');
-px(194,440,4,3,'#ffe8a0');
-// glow
-cx.fillStyle='rgba(255,230,160,0.04)';
-cx.beginPath();cx.arc(190*SX,445*SY,40*SX,0,Math.PI*2);cx.fill();
-}
-
-// --- FOOD ON TABLE ---
-function tableItems(){
-// big dish center
-px(155,585,70,20,'#e8e0d0');
-px(157,587,66,16,'#fff');
-px(165,589,20,10,'#cc7733');
-px(188,590,15,8,'#aa5522');
-px(207,589,10,8,'#88aa44');
-
-// bread
-px(130,588,20,10,'#dda844');
-px(132,590,16,6,'#cc9933');
-
-// salad bowl
-px(260,586,30,14,'#4a8844');
-px(262,588,26,10,'#5a9955');
-px(265,590,10,5,'#88bb55');
-px(278,589,6,4,'#cc4444');
-
-plate(40,590);
-plate(85,588);
-plate(230,591);
-plate(310,589);
-
-glass(70,578,'rgba(180,30,40,0.6)');
-glass(115,576,'rgba(180,30,40,0.6)');
-glass(245,577,'rgba(255,200,50,0.5)');
-glass(290,579,'rgba(180,30,40,0.6)');
-glass(340,578,'rgba(180,30,40,0.6)');
-
-bottle(180,560,'#2a5a20');
-bottle(210,558,'rgba(120,20,30,0.7)');
-
-// pastis bottle
-px(142,562,6,18,'#dda830');
-px(143,558,4,5,'#bb8820');
-px(141,580,8,2,'#cc9928');
-}
-
-// --- CHARACTERS AROUND TABLE ---
-function characters(){
-// left side
-person(25,615,'#3a2a1a','#cc3333',18);
-person(55,612,'#dda844','#2266aa',16);
-
-// right side  
-person(305,614,'#2a1a0a','#dd8822',18);
-person(335,611,'#8a6a4a','#228844',16);
-
-// front (facing away, bigger)
-person(100,640,'#5a3a2a','#aa3366',22);
-person(240,638,'#c8a878','#3355aa',22);
-
-// kid on chair (smaller)
-px(195,632,10,12,'#4488cc');
-px(197,620,8,13,'#dda844');
-px(195,618,2,3,'#dda844');
-px(205,618,2,3,'#dda844');
-
-// mamie at head of table (special)
-px(160,608,'rgba(0,0,0,0)');
-person(155,614,'#ccc','#6a2a6a',20);
-}
-
-// --- WALL DETAILS ---
-function wallDetails(){
-// clock
-px(310,480,20,20,'#f0e8d8');
-px(311,481,18,18,'#fff');
-px(319,484,2,8,'#333');
-px(319,488,6,2,'#333');
-px(309,479,22,2,'#705838');
-px(309,499,22,2,'#705838');
-
-// photos on wall
-px(40,495,18,22,'#705838');
-px(42,497,14,18,'#c8b898');
-
-// light switch
-px(355,540,6,10,'#e8e0d0');
-px(357,543,2,4,'#ddd');
-}
-
-// --- SPEECH BUBBLES ---
-function bubble(x,y,text,w){
-var bw=w||50;
-px(x,y,bw,16,'rgba(255,255,255,0.9)');
-px(x+1,y+1,bw-2,14,'#fff');
-// triangle
-px(x+10,y+16,8,4,'#fff');
-px(x+12,y+20,4,3,'#fff');
-cx.fillStyle='#333';
-cx.font=Math.floor(6*SX)+'px sans-serif';
-cx.textAlign='center';
-cx.fillText(text,Math.floor((x+bw/2)*SX),Math.floor((y+11)*SY));
-}
-
-// --- SPILL ---
-function spill(){
-// wine stain on tablecloth
-px(270,600,12,6,'rgba(120,20,30,0.3)');
-px(272,604,8,3,'rgba(120,20,30,0.2)');
-}
-
-// --- STEAM FROM FOOD ---
-function steam(){
-var st=[[175,578],[190,576],[205,580],[170,582]];
-st.forEach(function(s){
-var yo=Math.sin(t*0.03+s[0])*3;
-cx.fillStyle='rgba(255,255,255,'+(0.06+Math.sin(t*0.02+s[0])*0.03)+')';
-cx.beginPath();cx.arc(s[0]*SX,(s[1]+yo)*SY,3*SX,0,Math.PI*2);cx.fill();
-cx.beginPath();cx.arc((s[0]+2)*SX,(s[1]-5+yo)*SY,2*SX,0,Math.PI*2);cx.fill();
+[[70,65,45,15],[200,50,55,18],[320,70,40,14],[130,85,35,12]].forEach(function(c){
+var sx=W/380,sy=H/820;
+cx.beginPath();cx.ellipse(c[0]*sx,c[1]*sy,c[2]*sx*0.5,c[3]*sy*0.5,0,0,Math.PI*2);cx.fill();
+cx.beginPath();cx.ellipse((c[0]+c[2]*0.4)*sx,(c[1]-5)*sy,c[2]*sx*0.35,c[3]*sy*0.4,0,0,Math.PI*2);cx.fill();
 });
 }
 
-// --- CAT ---
-function cat(){
-var cx2=350,cy2=710;
-// body
-px(cx2,cy2,14,8,'#444');
-px(cx2+2,cy2-6,10,7,'#444');
-// ears
-px(cx2+2,cy2-9,3,4,'#444');
-px(cx2+9,cy2-9,3,4,'#444');
-// eyes
-px(cx2+4,cy2-4,2,2,'#aaff44');
-px(cx2+8,cy2-4,2,2,'#aaff44');
-// tail
-px(cx2+14,cy2,2,2,'#444');
-px(cx2+16,cy2-2,2,2,'#444');
-px(cx2+18,cy2-4,2,2,'#444');
+function room(){
+px(0,440,380,380,'#c8a878');
+for(var y=445;y<820;y+=4){for(var x=0;x<380;x+=4){
+var v=Math.sin(x*0.5+y*0.3)*3;
+px(x,y,3,3,'rgb('+(200+v)+','+(168+v)+','+(120+v)+')');
+}}
+px(0,620,380,200,'#8a6a48');
+px(0,618,380,4,'#705838');
+px(0,720,380,100,'#6a4a30');
+px(0,718,380,4,'#5a3a22');
+for(var x=0;x<380;x+=30){px(x,720,1,100,'rgba(0,0,0,0.05)');}
+}
+
+function windowBg(){
+px(155,455,70,110,'#2a4a80');
+px(153,453,74,3,'#705838');px(153,453,3,114,'#705838');
+px(224,453,3,114,'#705838');px(153,564,74,3,'#705838');px(189,453,3,114,'#705838');
+px(140,450,16,120,'#cc4444');px(224,450,16,120,'#cc4444');
+px(135,448,110,3,'#604830');
+}
+
+function table(){
+px(20,580,340,50,'#e8e0d0');
+for(var x=20;x<360;x+=12){for(var y=583;y<630;y+=8){
+if((Math.floor(x/12)+Math.floor(y/8))%2===0)px(x,y,12,8,'#ddd8c8');
+}}
+px(20,628,340,6,'#c0b098');px(20,634,340,3,'#a89878');
+px(40,637,8,83,'#705838');px(332,637,8,83,'#705838');
+// plates
+[[40,590],[85,588],[230,591],[310,589]].forEach(function(p){
+px(p[0],p[1],22,14,'#f0ece8');px(p[0]+2,p[1]+2,18,10,'#fff');
+px(p[0]+5,p[1]+3,5,4,'#cc8844');px(p[0]+11,p[1]+4,6,3,'#88aa44');
+});
+// glasses
+[[70,578],[115,576],[245,577],[290,579],[340,578]].forEach(function(g){
+px(g[0],g[1],6,10,'rgba(200,220,240,0.4)');px(g[0]+1,g[1]+1,4,8,'rgba(180,30,40,0.5)');
+});
+// big dish + bottles
+px(155,585,70,20,'#e8e0d0');px(165,589,20,10,'#cc7733');px(188,590,15,8,'#aa5522');
+px(180,560,6,18,'#2a5a20');px(210,558,6,18,'rgba(120,20,30,0.7)');
+px(142,562,6,18,'#dda830');
+px(130,588,20,10,'#dda844');
+px(260,586,30,14,'#4a8844');
+}
+
+function characters(){
+[[25,615,'#3a2a1a','#cc3333',18],[55,612,'#dda844','#2266aa',16],
+[305,614,'#2a1a0a','#dd8822',18],[335,611,'#8a6a4a','#228844',16],
+[100,640,'#5a3a2a','#aa3366',22],[240,638,'#c8a878','#3355aa',22],
+[155,614,'#ccc','#6a2a6a',20]].forEach(function(p){
+px(p[0]+2,p[4]>18?p[1]-16:p[1]-14,p[4]-4,p[4]>18?16:14,p[2]);
+px(p[0],p[1],p[4],p[4]>18?20:16,p[3]);
+px(p[0]+2,p[1]+(p[4]>18?20:16),Math.floor(p[4]*0.35),10,'#3a3a48');
+px(p[0]+p[4]-Math.floor(p[4]*0.35)-2,p[1]+(p[4]>18?20:16),Math.floor(p[4]*0.35),10,'#3a3a48');
+});
+// kid
+px(195,632,10,12,'#4488cc');px(197,620,8,13,'#dda844');
+}
+
+function details(){
+// painting
+px(60,470,60,45,'#705838');px(62,472,56,41,'#4a80b0');
+px(75,498,24,8,'#8b6530');px(80,492,14,7,'#ddd');px(86,486,2,8,'#8b6530');
+// shelf
+px(280,475,80,4,'#705838');px(285,465,10,10,'#cc4444');
+px(300,460,8,15,'#5a8a5a');px(315,462,12,13,'#dda844');
+// clock
+px(310,480,20,20,'#f0e8d8');px(311,481,18,18,'#fff');
+// cat
+px(350,710,14,8,'#444');px(352,704,10,7,'#444');
+px(352,701,3,4,'#444');px(359,701,3,4,'#444');
+px(354,706,2,2,'#aaff44');px(358,706,2,2,'#aaff44');
 }
 
 function render(){
-t++;
 cx.clearRect(0,0,W,H);
-scale();
-
-sky();
-cloud(70,65,45,15);
-cloud(200,50,55,18);
-cloud(320,70,40,14);
-cloud(130,85,35,12);
-
-room();
-windowBg();
-painting();
-shelf();
-chandelier();
-wallDetails();
-table();
-tableItems();
-spill();
-characters();
-steam();
-cat();
-
-// speech bubbles (animated)
-var b1=Math.sin(t*0.015)>0;
-var b2=Math.sin(t*0.015+2)>0;
-var b3=Math.sin(t*0.015+4)>0;
-
-if(b1) bubble(10,580,"C'EST PAS CUIT !",70);
-if(b2) bubble(290,578,'MON PASTIS ?!',60);
-if(b3) bubble(140,575,'CHUT MAMIE',55);
-
-requestAnimationFrame(render);
+sky();clouds();room();windowBg();details();table();characters();
 }
 render();
+window.addEventListener('resize',function(){resize();render()});
 </script>
 </body>
 </html>
