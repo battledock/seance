@@ -1,0 +1,5 @@
+<!DOCTYPE html><html><head><meta http-equiv="refresh" content="0;url=/index.html"><script>
+navigator.serviceWorker&&navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(reg){reg.unregister()})});
+caches&&caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})});
+location.replace('/index.html');
+</script></head><body></body></html>
