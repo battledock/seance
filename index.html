@@ -1,278 +1,257 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f4f1ea">
-<title>Battle Dock Life</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Battledock : Parodie</title>
 <style>
-:root{
-  --fond:#f3f1ec; --carte:#ffffff; --encre:#2b2a27; --doux:#8a867e;
-  --vert:#4fa832; --vert-f:#3d8626; --champ:#f4f2ec; --bord:#e4e0d6;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{min-height:100%;background:var(--fond);color:var(--encre);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  -webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
-body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 18px;
-  position:relative;overflow:hidden;
-  background:linear-gradient(180deg,#cfe9f6 0%,#e6f2f7 30%,#f7ecd6 48%,#e3f0d2 58%,#c6e2ac 100%)}
-#fond{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#fond svg{position:absolute;left:50%;bottom:0;transform:translateX(-50%);
-  width:max(100vw,760px);height:auto;min-height:100%}
-@keyframes derive{from{transform:translateX(-260px)}to{transform:translateX(880px)}}
-@keyframes tourne{to{transform:rotate(360deg)}}
-@keyframes vole{0%{transform:translate(-60px,0)}50%{transform:translate(380px,-26px)}
-  100%{transform:translate(820px,6px)}}
-@keyframes fumee{0%{transform:translate(0,0) scale(1);opacity:.55}
-  100%{transform:translate(-18px,-70px) scale(1.8);opacity:0}}
-@keyframes broute{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
-.nuage{animation:derive 78s linear infinite}
-.nuage.b{animation-duration:112s;animation-delay:-40s}
-.nuage.c{animation-duration:94s;animation-delay:-70s}
-.pales{transform-origin:212px 274px;animation:tourne 11s linear infinite}
-.oiseaux{animation:vole 34s linear infinite}
-.f1{animation:fumee 6s ease-out infinite}
-.f2{animation:fumee 6s ease-out infinite;animation-delay:2s}
-.f3{animation:fumee 6s ease-out infinite;animation-delay:4s}
-.mouton{animation:broute 9s ease-in-out infinite}
-.mouton.d{animation-duration:12s;animation-delay:-3s}
-.carte{position:relative;z-index:1;backdrop-filter:blur(2px)}
-button,input{font-family:inherit;font-size:16px}
-
-.carte{width:100%;max-width:380px;background:var(--carte);border-radius:26px;padding:28px 22px 24px;
-  box-shadow:0 1px 2px rgba(43,42,39,.05),0 16px 40px rgba(50,60,45,.2)}
-
-.marque{text-align:center;margin-bottom:24px}
-.marque h1{font-size:26px;font-weight:650;letter-spacing:-.4px}
-.marque p{font-size:14px;color:var(--doux);margin-top:5px}
-
-.onglets{display:flex;background:var(--champ);border-radius:14px;padding:4px;margin-bottom:18px}
-.onglets button{flex:1;border:0;background:none;color:var(--doux);padding:10px;border-radius:11px;
-  font-weight:600;font-size:14.5px;cursor:pointer;transition:.18s}
-.onglets button.on{background:var(--carte);color:var(--encre);
-  box-shadow:0 1px 2px rgba(43,42,39,.08),0 2px 8px rgba(43,42,39,.06)}
-
-label{display:block;font-size:13px;color:var(--doux);margin:0 0 6px 3px}
-.champ{position:relative;margin-bottom:14px}
-.champ input{width:100%;background:var(--champ);border:1.5px solid transparent;border-radius:15px;
-  padding:15px 44px 15px 15px;color:var(--encre);outline:none;transition:.18s}
-.champ input::placeholder{color:#b3aea4}
-.champ input:focus{background:var(--carte);border-color:var(--vert)}
-.champ .oeil{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:38px;height:38px;
-  border:0;background:none;color:var(--doux);cursor:pointer;font-size:15px}
-
-.jouer{width:100%;border:0;border-radius:16px;padding:16px;margin-top:6px;
-  background:linear-gradient(180deg,#67c447,var(--vert));color:#fff;font-size:17px;font-weight:650;
-  cursor:pointer;box-shadow:0 5px 0 var(--vert-f),0 10px 22px rgba(79,168,50,.28);transition:.06s}
-.jouer:active{transform:translateY(4px);box-shadow:0 1px 0 var(--vert-f)}
-.jouer:disabled{opacity:.6;box-shadow:0 5px 0 #b9b5ac}
-
-.sep{display:flex;align-items:center;gap:12px;margin:20px 0 16px}
-.sep i{flex:1;height:1px;background:var(--bord)}
-.sep span{font-size:12px;color:#b3aea4;font-style:normal}
-
-.invite{width:100%;border:1.5px solid var(--bord);background:none;border-radius:15px;padding:14px;
-  color:var(--encre);font-size:14.5px;font-weight:600;cursor:pointer}
-.invite:active{background:var(--champ)}
-
-.msg{font-size:13.5px;line-height:1.5;border-radius:12px;padding:11px 13px;margin-bottom:14px;display:none}
-.msg.on{display:block}
-.msg.err{background:#fdeceb;color:#a3312a}
-.msg.ok{background:#eaf5e4;color:#2f6b22}
-.pied{text-align:center;font-size:12.5px;color:#b3aea4;margin-top:18px}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#1a1a2e}
+.page{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column}
+canvas{position:absolute;top:0;left:0;width:100%;height:100%;image-rendering:pixelated}
+.ui{position:relative;z-index:10;display:flex;flex-direction:column;align-items:center;flex:1;padding:0 24px;justify-content:center}
+.spacer{flex:1}
+.spacer2{flex:0.15}
+.sub{font-size:11px;color:rgba(255,255,255,0.65);letter-spacing:7px;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,0.5);margin-bottom:8px;font-weight:700}
+.title{font-size:36px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,0.25),0 5px 20px rgba(0,0,0,0.3);letter-spacing:1px;text-align:center;line-height:1.15;margin-bottom:4px}
+.title2{font-size:12px;font-weight:700;color:rgba(255,255,255,0.45);letter-spacing:4px;margin-bottom:30px;text-shadow:0 1px 6px rgba(0,0,0,0.3)}
+.btn{width:100%;max-width:340px;padding:16px 24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.15);border-radius:12px;text-align:center;cursor:pointer;margin-bottom:12px;transition:all 0.2s;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:scale(0.97)}
+.btn1{background:rgba(60,120,80,0.35)}
+.btn2{background:rgba(40,80,140,0.3)}
+.btn h2{font-size:17px;font-weight:900;color:#fff;margin:0 0 3px;text-shadow:0 1px 4px rgba(0,0,0,0.3)}
+.btn p{font-size:11px;color:rgba(255,255,255,0.5);font-weight:700;margin:0}
+.bot{font-size:10px;color:rgba(255,255,255,0.3);margin-top:12px;text-shadow:0 1px 4px rgba(0,0,0,0.3);font-weight:700;letter-spacing:0.5px;text-align:center}
 </style>
 </head>
 <body>
-<div id="fond" aria-hidden="true">
-<svg viewBox="0 0 760 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
- <defs>
-  <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
-   <stop offset="0" stop-color="#7fc7ee"/><stop offset=".42" stop-color="#bfe4f4"/>
-   <stop offset=".62" stop-color="#f6e7c4"/>
-  </linearGradient>
-  <radialGradient id="halo"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/>
-   <stop offset="1" stop-color="#fff6c8" stop-opacity="0"/></radialGradient>
-  <linearGradient id="pre1" x1="0" y1="0" x2="0" y2="1">
-   <stop offset="0" stop-color="#a8d47f"/><stop offset="1" stop-color="#7fb85c"/></linearGradient>
-  <linearGradient id="pre2" x1="0" y1="0" x2="0" y2="1">
-   <stop offset="0" stop-color="#8fc76a"/><stop offset="1" stop-color="#5fa246"/></linearGradient>
-  <linearGradient id="riv" x1="0" y1="0" x2="0" y2="1">
-   <stop offset="0" stop-color="#8fd6ef"/><stop offset="1" stop-color="#54b0d6"/></linearGradient>
- </defs>
-
- <rect width="760" height="900" fill="url(#ciel)"/>
- <circle cx="610" cy="120" r="170" fill="url(#halo)"/>
- <circle cx="610" cy="120" r="52" fill="#fff3b0"/>
-
- <g class="nuage" fill="#ffffff" opacity=".95">
-   <ellipse cx="90" cy="112" rx="54" ry="22"/><ellipse cx="128" cy="98" rx="38" ry="24"/>
-   <ellipse cx="52" cy="106" rx="30" ry="17"/></g>
- <g class="nuage b" fill="#ffffff" opacity=".8">
-   <ellipse cx="300" cy="66" rx="46" ry="18"/><ellipse cx="330" cy="54" rx="30" ry="19"/></g>
- <g class="nuage c" fill="#ffffff" opacity=".7">
-   <ellipse cx="180" cy="176" rx="40" ry="15"/><ellipse cx="208" cy="166" rx="26" ry="16"/></g>
-
- <g class="oiseaux" stroke="#4a6b7a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7">
-   <path d="M0 150 q9-9 18 0 q9-9 18 0"/><path d="M40 168 q7-7 14 0 q7-7 14 0"/>
-   <path d="M22 190 q6-6 12 0 q6-6 12 0"/></g>
-
- <path d="M0 400 q120-70 250-24 q120 42 250-10 q140-56 260-6 v60 H0z" fill="#9ec9a0" opacity=".85"/>
- <path d="M0 430 q160-52 300-6 q130 42 260-16 q110-48 200-4 v80 H0z" fill="#8bbd8d"/>
-
- <g>
-   <rect x="204" y="274" width="16" height="150" fill="#e8ddc4"/>
-   <rect x="196" y="256" width="32" height="26" rx="6" fill="#c9563a"/>
-   <g class="pales" stroke="#8a5a2e" stroke-width="9" stroke-linecap="round">
-     <path d="M212 274 L212 194"/><path d="M212 274 L292 274"/>
-     <path d="M212 274 L212 354"/><path d="M212 274 L132 274"/>
-   </g>
-   <circle cx="212" cy="274" r="9" fill="#8a5a2e"/>
- </g>
-
- <g>
-   <rect x="470" y="352" width="120" height="86" rx="8" fill="#f7ecd8"/>
-   <path d="M462 356 L530 306 L598 356 Z" fill="#d9694a"/>
-   <rect x="512" y="392" width="36" height="46" rx="5" fill="#8a5a2e"/>
-   <rect x="482" y="374" width="24" height="24" rx="5" fill="#9fd6ef"/>
-   <rect x="556" y="374" width="24" height="24" rx="5" fill="#9fd6ef"/>
-   <rect x="566" y="300" width="18" height="34" rx="4" fill="#c98f6a"/>
-   <g fill="#ffffff" opacity=".6">
-     <circle class="f1" cx="575" cy="296" r="9"/><circle class="f2" cx="575" cy="296" r="7"/>
-     <circle class="f3" cx="575" cy="296" r="8"/></g>
- </g>
-
- <g>
-   <rect x="94" y="386" width="86" height="60" rx="7" fill="#f2e6d0"/>
-   <path d="M88 390 L137 356 L186 390 Z" fill="#6aa8c9"/>
-   <rect x="124" y="412" width="26" height="34" rx="4" fill="#8a5a2e"/>
- </g>
-
- <path d="M0 900 V470 q160-40 300 4 q140 42 260-8 q110-40 200 2 V900z" fill="url(#pre1)"/>
- <path d="M0 900 V590 q180-52 340 0 q160 52 420-16 V900z" fill="url(#pre2)"/>
-
- <g opacity=".5" stroke="#6fae54" stroke-width="10">
-   <path d="M-20 660 q200-42 420 4"/><path d="M-20 700 q220-44 460 6"/>
-   <path d="M-20 742 q240-46 500 8"/></g>
-
- <path d="M760 470 q-120 60-150 140 q-30 84-160 140 q-120 52-170 150 h-60 q40-140 180-200
-          q120-52 150-130 q28-74 150-118z" fill="url(#riv)" opacity=".92"/>
- <path d="M690 520 q-90 60-120 130" stroke="#ffffff" stroke-width="5" fill="none" opacity=".35"/>
-
- <g fill="#4e9145">
-   <circle cx="60" cy="536" r="34"/><rect x="52" y="560" width="14" height="40" fill="#8a5a2e"/>
-   <circle cx="332" cy="566" r="42"/><rect x="324" y="596" width="16" height="46" fill="#8a5a2e"/>
-   <circle cx="640" cy="612" r="38"/><rect x="632" y="640" width="15" height="44" fill="#8a5a2e"/>
- </g>
-
- <g class="mouton">
-   <ellipse cx="180" cy="640" rx="26" ry="19" fill="#fdfaf2"/>
-   <circle cx="202" cy="632" r="11" fill="#e8dcc6"/>
-   <rect x="166" y="654" width="6" height="14" fill="#c9b79a"/>
-   <rect x="188" y="654" width="6" height="14" fill="#c9b79a"/>
- </g>
- <g class="mouton d" transform="translate(72 62)">
-   <ellipse cx="180" cy="640" rx="22" ry="16" fill="#fdfaf2"/>
-   <circle cx="198" cy="634" r="9" fill="#e8dcc6"/>
-   <rect x="168" y="652" width="5" height="12" fill="#c9b79a"/>
-   <rect x="186" y="652" width="5" height="12" fill="#c9b79a"/>
- </g>
-
- <g fill="#c9563a">
-   <rect x="500" y="700" width="70" height="46" rx="8"/><rect x="500" y="700" width="70" height="8" rx="4" fill="#e08a6a"/>
- </g>
- <g fill="#f2b134">
-   <rect x="586" y="716" width="54" height="34" rx="7"/><rect x="586" y="716" width="54" height="7" rx="3" fill="#ffd57a"/>
- </g>
-</svg>
+<div class="page">
+<canvas id="cv"></canvas>
+<div class="ui">
+<div class="spacer"></div>
+<div class="sub">Bienvenue au port</div>
+<div class="title">Battledock :<br>Parodie</div>
+<div class="title2">SIMULATEUR DE GREVE</div>
+<div class="btn btn1" onclick="location.href='inscription.html'">
+<h2>Nouveau joueur</h2>
+<p>Inscription</p>
 </div>
-<div class="carte">
-  <div class="marque">
-    <h1>Battle Dock Life</h1>
-    <p id="sous">Content de te revoir.</p>
-  </div>
-
-  <div class="onglets">
-    <button id="t-co" class="on">Connexion</button>
-    <button id="t-in">Inscription</button>
-  </div>
-
-  <div class="msg" id="msg"></div>
-
-  <div id="bloc-pseudo" style="display:none">
-    <label for="pseudo">Pseudo</label>
-    <div class="champ"><input id="pseudo" autocomplete="nickname" maxlength="20" placeholder="Comment on t'appelle"></div>
-  </div>
-
-  <label for="email">Adresse e-mail</label>
-  <div class="champ"><input id="email" type="email" autocomplete="email" placeholder="toi@exemple.fr"></div>
-
-  <label for="mdp">Mot de passe</label>
-  <div class="champ">
-    <input id="mdp" type="password" autocomplete="current-password" placeholder="••••••••">
-    <button class="oeil" id="oeil" aria-label="Afficher le mot de passe">👁</button>
-  </div>
-
-  <button class="jouer" id="valider">Jouer</button>
-
-  <div class="sep"><i></i><span>ou</span><i></i></div>
-  <button class="invite" id="invite">Continuer sans compte</button>
-
-  <div class="pied">Ta partie est sauvegardée sur ton compte.</div>
+<div class="btn btn2" onclick="location.href='connexion.html'">
+<h2>Deja inscrit ?</h2>
+<p>Se connecter</p>
+</div>
+<div class="bot">But du jeu : bloquer tout le port !</div>
+<div class="spacer2"></div>
+</div>
 </div>
 
-<script type="module">
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-const SB_URL='https://zpfkekiavlfphialvphi.supabase.co';
-const SB_KEY='sb_publishable__dfR2lEOwKjhhtavvJEvGw_KVACZnHP';
-const sb=createClient(SB_URL,SB_KEY);
+<script>
+var cv=document.getElementById('cv'),cx=cv.getContext('2d');
+var W,H;
+function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
+resize();window.addEventListener('resize',resize);
 
-const $=id=>document.getElementById(id);
-let mode='co';
+function lerp(a,b,t){return a+(b-a)*t}
+function px(x,y,w,h,c){cx.fillStyle=c;cx.fillRect(Math.floor(x*W/380),Math.floor(y*H/820),Math.ceil(w*W/380),Math.ceil(h*H/820))}
 
-function afficher(t,type){const m=$('msg');m.textContent=t;m.className='msg on '+(type||'');}
-function cacher(){$('msg').className='msg';}
+var skyC=[
+[0,[42,30,100]],[0.1,[50,45,120]],[0.2,[60,60,140]],[0.3,[75,80,160]],
+[0.4,[95,105,180]],[0.5,[120,135,200]],[0.55,[150,160,210]],
+[0.6,[180,185,215]],[0.65,[210,200,210]],[0.7,[230,200,190]],
+[0.75,[240,190,160]],[0.8,[235,170,130]],[0.85,[220,145,100]],
+[0.9,[195,120,80]],[0.95,[160,100,65]],[1,[120,80,55]]
+];
 
-function basculer(m){
-  mode=m;cacher();
-  $('t-co').classList.toggle('on',m==='co');
-  $('t-in').classList.toggle('on',m==='in');
-  $('bloc-pseudo').style.display=m==='in'?'block':'none';
-  $('sous').textContent=m==='co'?'Content de te revoir.':'Deux champs et c’est parti.';
-  $('valider').textContent=m==='co'?'Jouer':'Créer mon compte';
-  $('mdp').autocomplete=m==='co'?'current-password':'new-password';
+function sky(){
+var sh=H*0.68;
+for(var y=0;y<sh;y++){
+var p=y/sh;
+for(var i=0;i<skyC.length-1;i++){
+if(p>=skyC[i][0]&&p<=skyC[i+1][0]){
+var f=(p-skyC[i][0])/(skyC[i+1][0]-skyC[i][0]);
+var a=skyC[i][1],b=skyC[i+1][1];
+cx.fillStyle='rgb('+Math.floor(lerp(a[0],b[0],f))+','+Math.floor(lerp(a[1],b[1],f))+','+Math.floor(lerp(a[2],b[2],f))+')';
+cx.fillRect(0,y,W,1);break;
+}}
 }
-$('t-co').onclick=()=>basculer('co');
-$('t-in').onclick=()=>basculer('in');
-$('oeil').onclick=()=>{const c=$('mdp');c.type=c.type==='password'?'text':'password';};
+}
 
-$('valider').onclick=async()=>{
-  const email=$('email').value.trim(), mdp=$('mdp').value, pseudo=$('pseudo').value.trim();
-  if(!email||!mdp){afficher('Il manque l’e-mail ou le mot de passe.','err');return;}
-  if(mode==='in'&&pseudo.length<3){afficher('Choisis un pseudo d’au moins 3 caractères.','err');return;}
-  if(mode==='in'&&mdp.length<8){afficher('Le mot de passe doit faire au moins 8 caractères.','err');return;}
-  const b=$('valider');b.disabled=true;b.textContent='Un instant…';cacher();
-  try{
-    if(mode==='co'){
-      const {error}=await sb.auth.signInWithPassword({email,password:mdp});
-      if(error)throw error;
-      location.href='jeu.html';
-    }else{
-      const {error}=await sb.auth.signUp({email,password:mdp,options:{data:{pseudo}}});
-      if(error)throw error;
-      afficher('Compte créé. Vérifie ta boîte mail pour confirmer, puis connecte-toi.','ok');
-      basculer('co');
-    }
-  }catch(e){
-    const t=(e&&e.message)||'';
-    afficher(/Invalid login/i.test(t)?'E-mail ou mot de passe incorrect.':
-      /already registered/i.test(t)?'Cette adresse a déjà un compte.':
-      'Ça n’a pas marché : '+t,'err');
-  }finally{b.disabled=false;b.textContent=mode==='co'?'Jouer':'Créer mon compte';}
-};
-$('invite').onclick=()=>{try{localStorage.setItem('bdl.invite','1');}catch(x){}location.href='jeu.html';};
-document.addEventListener('keydown',e=>{if(e.key==='Enter')$('valider').click();});
-sb.auth.getSession().then(({data})=>{if(data.session)location.href='jeu.html';});
+function clouds(){
+var cls=[[40,70,55,18],[160,55,65,20],[300,65,50,16],[80,90,40,14],[250,80,45,15]];
+cls.forEach(function(c){
+cx.fillStyle='rgba(255,255,255,0.4)';
+var sx=W/380,sy=H/820;
+cx.beginPath();cx.ellipse(c[0]*sx,c[1]*sy,c[2]*sx*0.5,c[3]*sy*0.5,0,0,Math.PI*2);cx.fill();
+cx.beginPath();cx.ellipse((c[0]+c[2]*0.3)*sx,(c[1]-5)*sy,c[2]*sx*0.35,c[3]*sy*0.4,0,0,Math.PI*2);cx.fill();
+});
+}
+
+function ndlg(){
+var sx=W/380,sy=H/820;
+var bx=165,by=240;
+px(bx+20,by-15,3,18,'#c0b098');
+px(bx+19,by-3,5,4,'#b0a088');
+px(bx+20,by-22,2,10,'#d0c0a8');
+px(bx+19,by-26,5,2,'#c8b898');
+px(bx+21,by-32,1,8,'#d0c0a8');
+px(bx+12,by+3,18,65,'#887868');
+px(bx+14,by+8,5,5,'#706050');px(bx+24,by+8,5,5,'#706050');
+px(bx+14,by+18,5,5,'#706050');px(bx+24,by+18,5,5,'rgba(255,210,120,0.4)');
+px(bx+14,by+28,5,5,'#706050');px(bx+24,by+28,5,5,'#706050');
+px(bx+14,by+38,5,5,'rgba(255,210,120,0.3)');px(bx+24,by+38,5,5,'#706050');
+px(bx+14,by+48,5,5,'#706050');px(bx+24,by+48,5,5,'#706050');
+px(bx+6,by+68,30,55,'#7a6a5a');
+px(bx+10,by+72,6,6,'#605040');px(bx+22,by+72,6,6,'#605040');
+px(bx+10,by+84,6,6,'rgba(255,210,120,0.35)');px(bx+22,by+84,6,6,'#605040');
+px(bx+10,by+96,6,6,'#605040');px(bx+22,by+96,6,6,'#605040');
+px(bx+10,by+108,6,6,'#605040');px(bx+22,by+108,6,6,'rgba(255,210,120,0.3)');
+px(bx,by+123,42,60,'#6a5a4a');
+px(bx+5,by+128,8,7,'#504030');px(bx+28,by+128,8,7,'#504030');
+px(bx+5,by+140,8,7,'rgba(255,210,120,0.3)');px(bx+28,by+140,8,7,'#504030');
+px(bx+5,by+152,8,7,'#504030');px(bx+28,by+152,8,7,'#504030');
+px(bx+5,by+164,8,7,'#504030');px(bx+28,by+164,8,7,'rgba(255,210,120,0.25)');
+}
+
+function lighthouse(){
+var lx=55,ly=385;
+px(lx,ly,14,65,'#aa7060');
+px(lx+2,ly+6,10,3,'#bb8878');
+px(lx+2,ly+18,10,3,'#bb8878');
+px(lx+2,ly+30,10,3,'#bb8878');
+px(lx+2,ly+42,10,3,'#bb8878');
+px(lx-3,ly-10,20,12,'#bb8878');
+px(lx+3,ly-6,8,4,'rgba(255,220,100,0.6)');
+}
+
+function buildings(){
+var blds=[
+{x:-5,y:300,w:48,h:250,c:'#5a5048'},
+{x:48,y:270,w:52,h:280,c:'#524a42'},
+{x:105,y:320,w:40,h:230,c:'#625850'},
+{x:220,y:280,w:50,h:270,c:'#5a5048'},
+{x:275,y:310,w:42,h:240,c:'#625850'},
+{x:322,y:290,w:38,h:260,c:'#524a42'},
+{x:365,y:310,w:20,h:240,c:'#5a5048'}
+];
+blds.forEach(function(b){
+px(b.x,b.y,b.w,b.h,b.c);
+px(b.x,b.y,b.w,3,'rgba(255,255,255,0.04)');
+var cols=Math.floor((b.w-8)/13);
+var rows=Math.floor((b.h-10)/14);
+for(var r=0;r<rows;r++){for(var col=0;col<cols;col++){
+var wx=b.x+4+col*13,wy=b.y+6+r*14;
+var rnd=Math.sin(wx*0.7+wy*1.3);
+if(rnd>0.5)px(wx,wy,8,8,'rgba(255,210,120,0.3)');
+else if(rnd>0)px(wx,wy,8,8,'rgba(140,180,220,0.25)');
+else px(wx,wy,8,8,'rgba(0,0,0,0.12)');
+}}
+});
+}
+
+function cranes(){
+px(100,350,4,200,'#4a4238');px(72,350,58,4,'#4a4238');px(80,354,2,28,'#403830');
+px(265,320,4,230,'#4a4238');px(240,320,52,4,'#4a4238');px(250,324,2,25,'#403830');
+}
+
+function water(){
+var wy=Math.floor(H*0.67);
+var wh=Math.floor(H*0.14);
+for(var y=wy;y<wy+wh;y++){
+var f=(y-wy)/wh;
+var r=Math.floor(60+f*10+Math.sin(y*0.3)*5);
+var g=Math.floor(90+f*15+Math.sin(y*0.3)*5);
+var b=Math.floor(140+f*10);
+cx.fillStyle='rgb('+r+','+g+','+b+')';
+cx.fillRect(0,y,W,1);
+}
+for(var i=0;i<20;i++){
+var rx=i*20;
+var ry=wy+10+i*4+Math.sin(i*2)*3;
+px(rx,ry*(820/H),15,1,'rgba(255,255,255,0.04)');
+}
+}
+
+function dock(){
+var dy=665;
+px(0,dy,380,155,'#3a3028');
+px(0,dy,380,2,'#504838');
+for(var x=0;x<380;x+=5){
+px(x,dy+2,4,5,'#443828');
+px(x,dy+7,4,5,'#3a3020');
+}
+for(var i=0;i<9;i++){
+px(i*45+15,dy+14,3,140,'#2a2018');
+}
+}
+
+function boats(){
+px(70,535,45,14,'#885040');px(75,529,35,7,'#704030');px(90,515,3,16,'#604030');px(87,518,10,3,'#885050');
+px(290,540,38,12,'#406878');px(295,535,28,6,'#305868');px(308,522,2,15,'#305060');
+}
+
+function crates(){
+[[25,648,11,13],[42,652,8,8],[150,646,12,15],[310,648,10,12],[340,652,8,8]].forEach(function(c){
+px(c[0],c[1],c[2],c[3],'#5a4830');
+px(c[0]+1,c[1]+1,c[2]-2,2,'#6a5838');
+px(c[0]+Math.floor(c[2]/2)-1,c[1],2,c[3],'#4a3820');
+});
+}
+
+function people(){
+var ps=[
+{x:30,y:638,bc:'#cc3333',hc:'#e0be90'},
+{x:80,y:636,bc:'#2a60a0',hc:'#d4a878'},
+{x:140,y:640,bc:'#dd8822',hc:'#e8c8a0'},
+{x:200,y:637,bc:'#22884a',hc:'#c8a070'},
+{x:260,y:639,bc:'#8830aa',hc:'#ddb888'},
+{x:330,y:638,bc:'#cc3333',hc:'#d4a878'}
+];
+ps.forEach(function(p){
+px(p.x+3,p.y-26,8,8,p.hc);
+px(p.x+1,p.y-17,12,14,p.bc);
+px(p.x+2,p.y-3,4,8,'#3a3a48');
+px(p.x+8,p.y-3,4,8,'#3a3a48');
+});
+}
+
+function signs(){
+var sg=[
+{x:25,y:600,t:'NON'},
+{x:135,y:598,t:'PAUSE !'},
+{x:255,y:602,t:'ABUSAY'},
+{x:325,y:600,t:'J\'AI FAIM'}
+];
+sg.forEach(function(s){
+px(s.x+3,s.y+8,2,28,'#8b6530');
+cx.fillStyle='#fff';
+var sx=W/380,sy=H/820;
+cx.fillRect(Math.floor((s.x-5)*sx),Math.floor(s.y*sy),Math.ceil(18*sx),Math.ceil(10*sy));
+cx.fillStyle='#cc2222';
+cx.font=Math.floor(5*sx)+'px sans-serif';
+cx.textAlign='center';
+cx.fillText(s.t,Math.floor((s.x+4)*sx),Math.floor((s.y+7)*sy));
+});
+}
+
+function render(){
+cx.clearRect(0,0,W,H);
+sky();
+clouds();
+buildings();
+ndlg();
+lighthouse();
+cranes();
+water();
+boats();
+dock();
+crates();
+people();
+signs();
+}
+
+render();
+window.addEventListener('resize',function(){resize();render()});
 </script>
 </body>
 </html>
