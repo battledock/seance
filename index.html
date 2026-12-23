@@ -3,283 +3,221 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<title>Battledock : Parodie</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<title>Super Dock</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden}
-body{background:#2a1a10;font-family:sans-serif}
-.page{position:relative;width:100%;height:100vh;height:100dvh;overflow:hidden}
-canvas{position:absolute;top:0;left:0;width:100%;height:100%;image-rendering:pixelated}
-.ui{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;z-index:10;padding:0 24px;overflow-y:auto}
-.sp1{flex:1;min-height:40px}
-.sp2{flex:0.1;min-height:20px}
-.sub{font-size:11px;color:rgba(255,255,255,0.65);letter-spacing:7px;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,0.5);margin-bottom:8px;font-weight:700}
-.ti{font-size:36px;font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,0.25),0 5px 20px rgba(0,0,0,0.3);letter-spacing:1px;text-align:center;line-height:1.15;margin-bottom:4px}
-.ti2{font-size:11px;font-weight:700;color:rgba(255,255,255,0.45);letter-spacing:4px;margin-bottom:28px;text-shadow:0 1px 6px rgba(0,0,0,0.3)}
+body{background:#0a0a1a;font-family:sans-serif;color:#fff}
+.app{position:fixed;inset:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden}
+.app::-webkit-scrollbar{display:none}
 
-/* Boutons index */
-.btn{width:100%;max-width:340px;padding:16px 24px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.15);border-radius:12px;text-align:center;cursor:pointer;margin-bottom:12px;transition:all 0.15s;-webkit-tap-highlight-color:transparent}
-.btn:active{transform:scale(0.97)}
-.b1{background:rgba(180,80,30,0.35)}
-.b2{background:rgba(80,50,30,0.3)}
-.btn h2{font-size:17px;font-weight:900;color:#fff;margin:0 0 3px;text-shadow:0 1px 4px rgba(0,0,0,0.3)}
-.btn p{font-size:11px;color:rgba(255,255,255,0.5);font-weight:700;margin:0}
-.bot{font-size:10px;color:rgba(255,255,255,0.3);margin-top:12px;text-shadow:0 1px 4px rgba(0,0,0,0.3);font-weight:700;text-align:center;font-style:italic}
+.header{text-align:center;padding:40px 20px 20px;background:linear-gradient(180deg,#1a1040 0%,#0a0a1a 100%)}
+.header h1{font-size:32px;font-weight:900;background:linear-gradient(135deg,#ff4444,#ff8844,#ffcc44);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:2px}
+.header p{font-size:12px;color:rgba(255,255,255,0.35);margin-top:6px;letter-spacing:3px;text-transform:uppercase}
 
-/* Formulaires */
-.form-box{width:100%;max-width:340px;background:rgba(20,12,8,0.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:24px 20px;display:none}
-.form-box.show{display:block}
-.form-box h3{color:#fff;font-size:18px;font-weight:900;margin-bottom:16px;text-align:center;text-shadow:0 1px 4px rgba(0,0,0,0.3)}
-.form-box label{display:block;font-size:10px;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px;font-weight:700}
-.form-box input{width:100%;padding:11px 14px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:8px;color:#fff;font-size:14px;margin-bottom:12px;font-family:sans-serif}
-.form-box input:focus{outline:none;border-color:rgba(220,120,40,0.5);background:rgba(255,255,255,0.08)}
-.form-box input::placeholder{color:rgba(255,255,255,0.2)}
-.submit{width:100%;padding:13px;background:rgba(200,90,30,0.7);border:none;border-radius:8px;color:#fff;font-size:15px;font-weight:800;cursor:pointer;margin-top:4px;transition:all 0.15s}
-.submit:active{transform:scale(0.97);background:rgba(200,90,30,0.9)}
-.back-link{display:block;text-align:center;margin-top:14px;color:rgba(255,255,255,0.4);font-size:12px;cursor:pointer;font-weight:700}
-.back-link:hover{color:rgba(255,255,255,0.6)}
-.err{background:rgba(200,40,40,0.3);border:1px solid rgba(200,40,40,0.4);border-radius:8px;padding:10px;color:#ff8888;font-size:12px;margin-bottom:12px;display:none;text-align:center;font-weight:600}
-.err.show{display:block}
-.ok{background:rgba(40,160,80,0.3);border:1px solid rgba(40,160,80,0.4);border-radius:8px;padding:10px;color:#88ff88;font-size:12px;margin-bottom:12px;display:none;text-align:center;font-weight:600}
-.ok.show{display:block}
+.hero-preview{display:flex;justify-content:center;padding:20px 0 10px;position:relative}
+.hero-body{position:relative;width:120px;height:200px}
+.h-cape{position:absolute;top:35px;left:10px;width:100px;height:130px;border-radius:0 0 50px 50px;opacity:0.8;transition:background 0.3s}
+.h-head{position:absolute;top:0;left:35px;width:50px;height:50px;border-radius:50%;background:#e8c8a0;border:3px solid #0a0a1a;z-index:2}
+.h-mask{position:absolute;top:12px;left:0;width:50px;height:22px;border-radius:10px;transition:background 0.3s;z-index:3}
+.h-eyes{position:absolute;top:18px;left:10px;display:flex;gap:10px;z-index:4}
+.h-eye{width:10px;height:6px;background:#fff;border-radius:3px}
+.h-torso{position:absolute;top:48px;left:25px;width:70px;height:70px;border-radius:10px;transition:background 0.3s;z-index:1;border:3px solid rgba(0,0,0,0.2)}
+.h-emblem{position:absolute;top:15px;left:50%;transform:translateX(-50%);font-size:28px;z-index:2;transition:all 0.3s;filter:drop-shadow(0 2px 4px rgba(0,0,0,0.5))}
+.h-belt{position:absolute;top:112px;left:28px;width:64px;height:10px;background:#ffcc44;border-radius:3px;z-index:2;border:2px solid #cc9900}
+.h-legs{position:absolute;top:120px;left:30px;display:flex;gap:8px;z-index:1}
+.h-leg{width:26px;height:65px;border-radius:0 0 8px 8px;transition:background 0.3s}
+.h-boots{position:absolute;top:175px;left:28px;display:flex;gap:4px;z-index:2}
+.h-boot{width:28px;height:20px;border-radius:4px 4px 8px 8px;transition:background 0.3s;border:2px solid rgba(0,0,0,0.2)}
+.h-arms{position:absolute;top:55px;left:10px;width:100px;height:50px;z-index:0}
+.h-arm{position:absolute;width:18px;height:55px;border-radius:8px;transition:background 0.3s}
+.h-arm-l{left:0;transform:rotate(15deg)}
+.h-arm-r{right:0;transform:rotate(-15deg)}
+
+.section{padding:16px 20px}
+.section-title{font-size:11px;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;font-weight:700}
+
+.name-input{width:100%;padding:14px 16px;background:rgba(255,255,255,0.06);border:2px solid rgba(255,255,255,0.08);border-radius:10px;color:#fff;font-size:18px;font-weight:800;text-align:center;font-family:sans-serif}
+.name-input:focus{outline:none;border-color:rgba(255,140,40,0.4)}
+.name-input::placeholder{color:rgba(255,255,255,0.15);font-weight:600}
+
+.options{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{padding:12px;background:rgba(255,255,255,0.04);border:2px solid rgba(255,255,255,0.06);border-radius:10px;text-align:center;cursor:pointer;transition:all 0.15s;-webkit-tap-highlight-color:transparent}
+.opt:active{transform:scale(0.96)}
+.opt.on{border-color:rgba(255,140,40,0.5);background:rgba(255,140,40,0.1)}
+.opt .icon{font-size:24px;margin-bottom:4px}
+.opt .name{font-size:12px;font-weight:800;color:#fff}
+.opt .desc{font-size:9px;color:rgba(255,255,255,0.3);margin-top:2px;font-weight:600}
+
+.colors{display:flex;gap:8px;flex-wrap:wrap}
+.color-btn{width:40px;height:40px;border-radius:10px;border:3px solid transparent;cursor:pointer;transition:all 0.15s}
+.color-btn:active{transform:scale(0.9)}
+.color-btn.on{border-color:#fff;box-shadow:0 0 12px rgba(255,255,255,0.2)}
+
+.go-btn{margin:20px 20px 40px;padding:16px;background:linear-gradient(135deg,#ff4444,#ff8844);border:none;border-radius:12px;color:#fff;font-size:18px;font-weight:900;cursor:pointer;text-align:center;letter-spacing:1px;box-shadow:0 4px 15px rgba(255,80,40,0.3);transition:all 0.15s}
+.go-btn:active{transform:scale(0.97);box-shadow:0 2px 8px rgba(255,80,40,0.2)}
 </style>
 </head>
 <body>
-<div class="page">
-<canvas id="cv"></canvas>
-<div class="ui">
-<div class="sp1"></div>
-<div class="sub">A table !</div>
-<div class="ti">Battledock :<br>Parodie</div>
-<div class="ti2">REPAS DE FAMILLE</div>
-
-<!-- ECRAN INDEX -->
-<div id="screen-index">
-<div class="btn b1" onclick="showForm('signup')"><h2>Nouveau joueur</h2><p>Prendre place a table</p></div>
-<div class="btn b2" onclick="showForm('login')"><h2>Deja inscrit ?</h2><p>Se connecter</p></div>
-<div class="bot">"Qui a touche a mon pastis ?"</div>
+<div class="app">
+<div class="header">
+<h1>SUPER DOCK</h1>
+<p>Cree ton super-heros</p>
 </div>
 
-<!-- FORMULAIRE INSCRIPTION -->
-<div id="screen-signup" class="form-box">
-<h3>Inscription</h3>
-<div id="err-signup" class="err"></div>
-<div id="ok-signup" class="ok"></div>
-<label>Pseudo</label>
-<input type="text" id="s-pseudo" placeholder="Ton nom de famille">
-<label>Email</label>
-<input type="email" id="s-email" placeholder="toi@repas.fr">
-<label>Mot de passe</label>
-<input type="password" id="s-pwd" placeholder="Min 6 caracteres">
-<button class="submit" onclick="doSignup()">Rejoindre la table</button>
-<div class="back-link" onclick="showForm('index')">Retour</div>
+<div class="hero-preview">
+<div class="hero-body">
+<div class="h-cape" id="cape"></div>
+<div class="h-head">
+<div class="h-mask" id="mask"></div>
+<div class="h-eyes"><div class="h-eye"></div><div class="h-eye"></div></div>
+</div>
+<div class="h-torso" id="torso">
+<div class="h-emblem" id="emblem"></div>
+</div>
+<div class="h-belt"></div>
+<div class="h-arms">
+<div class="h-arm h-arm-l" id="arm-l"></div>
+<div class="h-arm h-arm-r" id="arm-r"></div>
+</div>
+<div class="h-legs">
+<div class="h-leg" id="leg-l"></div>
+<div class="h-leg" id="leg-r"></div>
+</div>
+<div class="h-boots">
+<div class="h-boot" id="boot-l"></div>
+<div class="h-boot" id="boot-r"></div>
+</div>
+</div>
 </div>
 
-<!-- FORMULAIRE CONNEXION -->
-<div id="screen-login" class="form-box">
-<h3>Connexion</h3>
-<div id="err-login" class="err"></div>
-<label>Email</label>
-<input type="email" id="l-email" placeholder="toi@repas.fr">
-<label>Mot de passe</label>
-<input type="password" id="l-pwd" placeholder="Ton mot de passe">
-<button class="submit" onclick="doLogin()">Entrer</button>
-<div class="back-link" onclick="showForm('index')">Retour</div>
+<div class="section">
+<div class="section-title">Nom de heros</div>
+<input class="name-input" id="hero-name" type="text" placeholder="Captain Pastis" maxlength="20">
 </div>
 
-<div class="sp2"></div>
+<div class="section">
+<div class="section-title">Super pouvoir</div>
+<div class="options" id="powers">
+<div class="opt on" data-power="force" onclick="pickPower(this)">
+<div class="icon">💪</div>
+<div class="name">Force brute</div>
+<div class="desc">Souleve des immeubles</div>
 </div>
+<div class="opt" data-power="vitesse" onclick="pickPower(this)">
+<div class="icon">⚡</div>
+<div class="name">Vitesse</div>
+<div class="desc">Plus rapide que le 13</div>
+</div>
+<div class="opt" data-power="feu" onclick="pickPower(this)">
+<div class="icon">🔥</div>
+<div class="name">Feu</div>
+<div class="desc">Crame tout sur son passage</div>
+</div>
+<div class="opt" data-power="psy" onclick="pickPower(this)">
+<div class="icon">🧠</div>
+<div class="name">Telekinesie</div>
+<div class="desc">Bouge les trucs par la pensee</div>
+</div>
+<div class="opt" data-power="glace" onclick="pickPower(this)">
+<div class="icon">❄️</div>
+<div class="name">Glace</div>
+<div class="desc">Gele le Vieux Port</div>
+</div>
+<div class="opt" data-power="vol" onclick="pickPower(this)">
+<div class="icon">🦅</div>
+<div class="name">Vol</div>
+<div class="desc">Au dessus de la Bonne Mere</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">Couleur du costume</div>
+<div class="colors" id="colors">
+<div class="color-btn on" style="background:#cc2222" data-color="#cc2222" onclick="pickColor(this)"></div>
+<div class="color-btn" style="background:#2255cc" data-color="#2255cc" onclick="pickColor(this)"></div>
+<div class="color-btn" style="background:#22aa44" data-color="#22aa44" onclick="pickColor(this)"></div>
+<div class="color-btn" style="background:#8833bb" data-color="#8833bb" onclick="pickColor(this)"></div>
+<div class="color-btn" style="background:#222222" data-color="#222222" onclick="pickColor(this)"></div>
+<div class="color-btn" style="background:#cc8800" data-color="#cc8800" onclick="pickColor(this)"></div>
+<div class="color-btn" style="background:#cc2288" data-color="#cc2288" onclick="pickColor(this)"></div>
+<div class="color-btn" style="background:#22aacc" data-color="#22aacc" onclick="pickColor(this)"></div>
+</div>
+</div>
+
+<div class="section">
+<div class="section-title">Couleur de la cape</div>
+<div class="colors" id="cape-colors">
+<div class="color-btn on" style="background:#aa1111" data-color="#aa1111" onclick="pickCape(this)"></div>
+<div class="color-btn" style="background:#1a1a44" data-color="#1a1a44" onclick="pickCape(this)"></div>
+<div class="color-btn" style="background:#1a4422" data-color="#1a4422" onclick="pickCape(this)"></div>
+<div class="color-btn" style="background:#441a44" data-color="#441a44" onclick="pickCape(this)"></div>
+<div class="color-btn" style="background:#111111" data-color="#111111" onclick="pickCape(this)"></div>
+<div class="color-btn" style="background:#cccc22" data-color="#cccc22" onclick="pickCape(this)"></div>
+</div>
+</div>
+
+<button class="go-btn" onclick="start()">C'EST PARTI !</button>
 </div>
 
 <script>
-// KILL OLD SERVICE WORKER
-if(navigator.serviceWorker){
-navigator.serviceWorker.getRegistrations().then(function(regs){
-regs.forEach(function(r){r.unregister()});
-});
-}
-if(window.caches){
-caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})});
-}
+// Kill old SW
+if(navigator.serviceWorker){navigator.serviceWorker.getRegistrations().then(function(r){r.forEach(function(reg){reg.unregister()})})}
+if(window.caches){caches.keys().then(function(k){k.forEach(function(n){caches.delete(n)})})}
 
-// SUPABASE
-var SB_URL='https://zpfkekiavlfphialvphi.supabase.co';
-var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpwZmtla2lhdmxmcGhpYWx2cGhpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODU3Mjc4MzIsImV4cCI6MjEwMTMwMzgzMn0.ORa4y_AMjuWbxboKm3o6Jn7ryYjkOm4mSgLa2Schv98';
-var sb=supabase.createClient(SB_URL,SB_KEY);
+var hero={name:'',power:'force',color:'#cc2222',cape:'#aa1111'};
+var emblems={force:'S',vitesse:'Z',feu:'F',psy:'P',glace:'G',vol:'V'};
 
-// Check si deja connecte
-sb.auth.getSession().then(function(r){
-if(r.data.session){location.href='jeu.html'}
-});
-
-function showForm(which){
-document.getElementById('screen-index').style.display=which==='index'?'block':'none';
-document.getElementById('screen-signup').classList.toggle('show',which==='signup');
-document.getElementById('screen-login').classList.toggle('show',which==='login');
+function updatePreview(){
+var c=hero.color;
+var dk=darken(c,0.3);
+document.getElementById('cape').style.background=hero.cape;
+document.getElementById('mask').style.background=c;
+document.getElementById('torso').style.background=c;
+document.getElementById('arm-l').style.background=c;
+document.getElementById('arm-r').style.background=c;
+document.getElementById('leg-l').style.background=dk;
+document.getElementById('leg-r').style.background=dk;
+document.getElementById('boot-l').style.background=c;
+document.getElementById('boot-r').style.background=c;
+document.getElementById('emblem').textContent=emblems[hero.power]||'S';
 }
 
-async function doSignup(){
-var pseudo=document.getElementById('s-pseudo').value.trim();
-var email=document.getElementById('s-email').value.trim();
-var pwd=document.getElementById('s-pwd').value;
-var errEl=document.getElementById('err-signup');
-var okEl=document.getElementById('ok-signup');
-errEl.classList.remove('show');okEl.classList.remove('show');
-
-if(!pseudo||!email||!pwd){errEl.textContent='Remplis tout frero';errEl.classList.add('show');return}
-if(pwd.length<6){errEl.textContent='6 caracteres minimum';errEl.classList.add('show');return}
-
-var{data,error}=await sb.auth.signUp({email:email,password:pwd,options:{data:{pseudo:pseudo}}});
-if(error){errEl.textContent=error.message;errEl.classList.add('show');return}
-
-// Insert dans joueurs
-if(data.user){
-await sb.from('joueurs').upsert({id:data.user.id,pseudo:pseudo,email:email});
+function darken(hex,f){
+var r=parseInt(hex.substr(1,2),16);
+var g=parseInt(hex.substr(3,2),16);
+var b=parseInt(hex.substr(5,2),16);
+return'rgb('+Math.floor(r*(1-f))+','+Math.floor(g*(1-f))+','+Math.floor(b*(1-f))+')';
 }
 
-if(data.session){
-location.href='jeu.html';
-}else{
-okEl.textContent='Verifie tes mails pour confirmer !';okEl.classList.add('show');
-}
-}
-
-async function doLogin(){
-var email=document.getElementById('l-email').value.trim();
-var pwd=document.getElementById('l-pwd').value;
-var errEl=document.getElementById('err-login');
-errEl.classList.remove('show');
-
-if(!email||!pwd){errEl.textContent='Remplis tout';errEl.classList.add('show');return}
-
-var{data,error}=await sb.auth.signInWithPassword({email:email,password:pwd});
-if(error){errEl.textContent=error.message;errEl.classList.add('show');return}
-
-location.href='jeu.html';
+function pickPower(el){
+document.querySelectorAll('#powers .opt').forEach(function(o){o.classList.remove('on')});
+el.classList.add('on');
+hero.power=el.dataset.power;
+updatePreview();
 }
 
-// --- CANVAS BACKGROUND ---
-var cv=document.getElementById('cv'),cx=cv.getContext('2d'),W,H;
-function resize(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}
-resize();window.addEventListener('resize',resize);
-
-function px(x,y,w,h,c){
-var sx=W/380,sy=H/820;
-cx.fillStyle=c;cx.fillRect(Math.floor(x*sx),Math.floor(y*sy),Math.ceil(w*sx)+1,Math.ceil(h*sy)+1);
+function pickColor(el){
+document.querySelectorAll('#colors .color-btn').forEach(function(o){o.classList.remove('on')});
+el.classList.add('on');
+hero.color=el.dataset.color;
+updatePreview();
 }
 
-function lerp(a,b,f){return a+(b-a)*f}
-
-var skyC=[
-[0,[50,35,80]],[0.08,[65,48,100]],[0.15,[85,65,120]],[0.22,[110,85,140]],
-[0.3,[140,110,155]],[0.38,[170,135,160]],[0.45,[200,155,150]],
-[0.52,[225,170,135]],[0.58,[240,180,120]],[0.64,[250,185,110]],
-[0.7,[245,175,100]],[0.76,[230,155,85]],[0.82,[200,130,70]],
-[0.88,[170,105,60]],[0.94,[130,80,48]],[1,[90,60,38]]
-];
-
-function sky(){
-var sh=H*0.55;
-for(var y=0;y<sh;y++){
-var p=y/sh;
-for(var i=0;i<skyC.length-1;i++){
-if(p>=skyC[i][0]&&p<=skyC[i+1][0]){
-var f=(p-skyC[i][0])/(skyC[i+1][0]-skyC[i][0]);
-var a=skyC[i][1],b=skyC[i+1][1];
-cx.fillStyle='rgb('+Math.floor(lerp(a[0],b[0],f))+','+Math.floor(lerp(a[1],b[1],f))+','+Math.floor(lerp(a[2],b[2],f))+')';
-cx.fillRect(0,y,W,2);break;
-}}}}
-
-function clouds(){
-cx.fillStyle='rgba(255,220,200,0.25)';
-[[70,65,45,15],[200,50,55,18],[320,70,40,14],[130,85,35,12]].forEach(function(c){
-var sx=W/380,sy=H/820;
-cx.beginPath();cx.ellipse(c[0]*sx,c[1]*sy,c[2]*sx*0.5,c[3]*sy*0.5,0,0,Math.PI*2);cx.fill();
-cx.beginPath();cx.ellipse((c[0]+c[2]*0.4)*sx,(c[1]-5)*sy,c[2]*sx*0.35,c[3]*sy*0.4,0,0,Math.PI*2);cx.fill();
-});
+function pickCape(el){
+document.querySelectorAll('#cape-colors .color-btn').forEach(function(o){o.classList.remove('on')});
+el.classList.add('on');
+hero.cape=el.dataset.color;
+updatePreview();
 }
 
-function room(){
-px(0,440,380,380,'#c8a878');
-for(var y=445;y<820;y+=4){for(var x=0;x<380;x+=4){
-var v=Math.sin(x*0.5+y*0.3)*3;
-px(x,y,3,3,'rgb('+(200+v)+','+(168+v)+','+(120+v)+')');
-}}
-px(0,620,380,200,'#8a6a48');
-px(0,618,380,4,'#705838');
-px(0,720,380,100,'#6a4a30');
-px(0,718,380,4,'#5a3a22');
-for(var x=0;x<380;x+=30){px(x,720,1,100,'rgba(0,0,0,0.05)');}
+function start(){
+hero.name=document.getElementById('hero-name').value.trim()||'Captain Pastis';
+alert('Bienvenue '+hero.name+' ! Le jeu arrive bientot...');
 }
 
-function windowBg(){
-px(155,455,70,110,'#2a4a80');
-px(153,453,74,3,'#705838');px(153,453,3,114,'#705838');
-px(224,453,3,114,'#705838');px(153,564,74,3,'#705838');px(189,453,3,114,'#705838');
-px(140,450,16,120,'#cc4444');px(224,450,16,120,'#cc4444');
-px(135,448,110,3,'#604830');
-}
-
-function table(){
-px(20,580,340,50,'#e8e0d0');
-for(var x=20;x<360;x+=12){for(var y=583;y<630;y+=8){
-if((Math.floor(x/12)+Math.floor(y/8))%2===0)px(x,y,12,8,'#ddd8c8');
-}}
-px(20,628,340,6,'#c0b098');px(20,634,340,3,'#a89878');
-px(40,637,8,83,'#705838');px(332,637,8,83,'#705838');
-// plates
-[[40,590],[85,588],[230,591],[310,589]].forEach(function(p){
-px(p[0],p[1],22,14,'#f0ece8');px(p[0]+2,p[1]+2,18,10,'#fff');
-px(p[0]+5,p[1]+3,5,4,'#cc8844');px(p[0]+11,p[1]+4,6,3,'#88aa44');
-});
-// glasses
-[[70,578],[115,576],[245,577],[290,579],[340,578]].forEach(function(g){
-px(g[0],g[1],6,10,'rgba(200,220,240,0.4)');px(g[0]+1,g[1]+1,4,8,'rgba(180,30,40,0.5)');
-});
-// big dish + bottles
-px(155,585,70,20,'#e8e0d0');px(165,589,20,10,'#cc7733');px(188,590,15,8,'#aa5522');
-px(180,560,6,18,'#2a5a20');px(210,558,6,18,'rgba(120,20,30,0.7)');
-px(142,562,6,18,'#dda830');
-px(130,588,20,10,'#dda844');
-px(260,586,30,14,'#4a8844');
-}
-
-function characters(){
-[[25,615,'#3a2a1a','#cc3333',18],[55,612,'#dda844','#2266aa',16],
-[305,614,'#2a1a0a','#dd8822',18],[335,611,'#8a6a4a','#228844',16],
-[100,640,'#5a3a2a','#aa3366',22],[240,638,'#c8a878','#3355aa',22],
-[155,614,'#ccc','#6a2a6a',20]].forEach(function(p){
-px(p[0]+2,p[4]>18?p[1]-16:p[1]-14,p[4]-4,p[4]>18?16:14,p[2]);
-px(p[0],p[1],p[4],p[4]>18?20:16,p[3]);
-px(p[0]+2,p[1]+(p[4]>18?20:16),Math.floor(p[4]*0.35),10,'#3a3a48');
-px(p[0]+p[4]-Math.floor(p[4]*0.35)-2,p[1]+(p[4]>18?20:16),Math.floor(p[4]*0.35),10,'#3a3a48');
-});
-// kid
-px(195,632,10,12,'#4488cc');px(197,620,8,13,'#dda844');
-}
-
-function details(){
-// painting
-px(60,470,60,45,'#705838');px(62,472,56,41,'#4a80b0');
-px(75,498,24,8,'#8b6530');px(80,492,14,7,'#ddd');px(86,486,2,8,'#8b6530');
-// shelf
-px(280,475,80,4,'#705838');px(285,465,10,10,'#cc4444');
-px(300,460,8,15,'#5a8a5a');px(315,462,12,13,'#dda844');
-// clock
-px(310,480,20,20,'#f0e8d8');px(311,481,18,18,'#fff');
-// cat
-px(350,710,14,8,'#444');px(352,704,10,7,'#444');
-px(352,701,3,4,'#444');px(359,701,3,4,'#444');
-px(354,706,2,2,'#aaff44');px(358,706,2,2,'#aaff44');
-}
-
-function render(){
-cx.clearRect(0,0,W,H);
-sky();clouds();room();windowBg();details();table();characters();
-}
-render();
-window.addEventListener('resize',function(){resize();render()});
+updatePreview();
 </script>
 </body>
 </html>
